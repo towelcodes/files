@@ -23,11 +23,6 @@
 			"remote": true
 		},
 	],
-	"triggers": {
-		"crons": [
-			"*/5 * * * *"
-		]
-	},
 	"observability": {
 		"logs": {
 			"enabled": true,
