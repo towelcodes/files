@@ -17,7 +17,7 @@
         {#if contentType.startsWith("image")}
             <img src={raw} alt="" class="max-h-[32em] mx-auto" />
         {:else if contentType.startsWith("video")}
-            <video width="320" height="240" class="mx-auto" controls>
+            <video height="240" class="mx-auto" controls>
                 <source src={raw} type={contentType} />
                 your browser does not support previewing this video type.
             </video>

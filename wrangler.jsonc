@@ -46,4 +46,25 @@
 	],
 	"preview_urls": true,
 	"workers_dev": true,
+	"previews": {
+  	"vars": {
+  		"PUBLIC_MAX_SIZE": "1000000000",
+  		"PUBLIC_CAP_ENDPOINT": "https://cap.towel.codes/dfba977b53",
+  		"ADMIN_IDS": "951330347541491802"
+  	},
+     "r2_buckets": [
+  		{
+  			"binding": "bucket",
+  			"bucket_name": "bitzone",
+  		},
+  	],
+  	"d1_databases": [
+  		{
+  			"binding": "db",
+  			"database_name": "bitzone",
+  			"database_id": "4d66bdf5-9928-45d0-85c8-2f2d9fae58b6",
+  			"remote": true
+  		},
+  	],
+	}
 }
