@@ -32,6 +32,11 @@
 		},
 		"redact_query_string": false,
 	},
+	"vars": {
+		"PUBLIC_MAX_SIZE": "1000000000",
+		"PUBLIC_CAP_ENDPOINT": "https://cap.towel.codes/dfba977b53",
+		"ADMIN_IDS": "951330347541491802"
+	},
 	"routes": [
 		{
 			"pattern": "files.towel.codes",

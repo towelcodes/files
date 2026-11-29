@@ -8,6 +8,9 @@ declare global {
         db: D1Database;
       };
     }
+    interface Error {
+      friendly_message?: string
+    }
   }
 }
 
