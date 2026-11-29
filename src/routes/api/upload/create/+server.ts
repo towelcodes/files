@@ -146,6 +146,7 @@ export const POST: RequestHandler = async ({
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
+          content: `${PUBLIC_BASE_URL}/u/${key}`,
           embeds: [
             {
               title: `upload created | ${key}`,
@@ -157,10 +158,6 @@ export const POST: RequestHandler = async ({
                 {
                   name: "ip",
                   value: getClientAddress(),
-                },
-                {
-                  name: "link",
-                  value: `${PUBLIC_BASE_URL}/u/${key}`,
                 },
               ],
               image: {
