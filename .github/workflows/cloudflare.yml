@@ -17,7 +17,7 @@ jobs:
     - run: bun run build
       env:
         S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
-        S3_SECRET_ACCESS_KEY: ${{ secrets.S3_ACCESS_KEY_ID }}
+        S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
         S3_BUCKET: ${{ vars.S3_BUCKET }}
         S3_PUBLIC: ${{ vars.S3_PUBLIC }}
         S3_ENDPOINT: ${{ vars.S3_ENDPOINT }}
@@ -27,19 +27,6 @@ jobs:
         PUBLIC_BASE_URL: ${{ vars.PUBLIC_BASE_URL }}
         PUBLIC_REPO_URL: ${{ vars.PUBLIC_REPO_URL }}
         PUBLIC_INSTANCE_RULES: ${{ vars.PUBLIC_INSTANCE_RULES }}
-    - run: |
-        echo "key id length: ${#S3_ACCESS_KEY_ID}"
-        echo "secret length: ${#S3_SECRET_ACCESS_KEY}"
-      env:
-        S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
-        S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
-    - run: |
-         aws s3 ls --endpoint-url "https://${{ secrets.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com"
-      env:
-        AWS_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
-        AWS_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
-        AWS_DEFAULT_REGION: auto
-        AWS_EC2_METADATA_DISABLED: true
     - uses: cloudflare/wrangler-action@v3
       with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
